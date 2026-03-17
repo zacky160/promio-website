@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promio — Share events. Get paid.</title>
+  <meta name="description" content="Promio is the referral platform for live events. Share a personal link, earn commission on every ticket sold. Organisers pay only for real results." />
+  <meta property="og:title" content="Promio — Share events. Get paid." />
+  <meta property="og:description" content="Turn your social network into a ticket sales channel. Pay only when tickets sell." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080808;
+      --bg1:     #0f0f0f;
+      --bg2:     #161616;
+      --bg3:     #1e1e1e;
+      --border:  rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.13);
+      --text:    rgba(255,255,255,0.92);
+      --muted:   rgba(255,255,255,0.48);
+      --subtle:  rgba(255,255,255,0.22);
+      --green:   #00d15a;
+      --green-d: #00a847;
+      --green-dim: rgba(0,209,90,0.10);
+      --green-glow: rgba(0,209,90,0.18);
+      --red:     #ff4444;
+      --syne:    'Syne', system-ui, sans-serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+      --r-sm:    6px;
+      --r-md:    10px;
+      --r-lg:    16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* grain overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 9998; opacity: 0.040;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+      background: rgba(8,8,8,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--syne); font-weight: 800; font-size: 1.1rem;
+      letter-spacing: -0.01em; color: var(--text); text-decoration: none;
+    }
+    .nav-logo span { color: var(--green); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 400; letter-spacing: 0.02em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--green); color: #000 !important;
+      padding: 8px 18px; border-radius: var(--r-sm);
+      font-weight: 600 !important; font-size: 0.82rem !important;
+      letter-spacing: 0.03em !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #00f566 !important; color: #000 !important; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      position: relative; overflow: hidden;
+      background: var(--green); color: #000;
+      height: 36px; margin-top: 60px;
+      display: flex; align-items: center;
+    }
+    .marquee-track {
+      display: flex; white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 28px;
+      font-family: var(--syne); font-weight: 700; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .marquee-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(0,0,0,0.35); flex-shrink: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: center;
+      padding: 80px 40px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.22; filter: grayscale(60%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(8,8,8,0.95) 42%, rgba(8,8,8,0.60) 70%, rgba(8,8,8,0.30) 100%),
+                  linear-gradient(to top, rgba(8,8,8,0.80) 0%, transparent 50%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 680px;
+      padding-left: 28px;
+      border-left: 3px solid var(--green);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--syne); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 20px; height: 1px; background: var(--green);
+    }
+    .hero h1 {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.00; letter-spacing: -0.03em;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300; color: var(--muted);
+      line-height: 1.65; margin-bottom: 36px; max-width: 500px;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--green); color: #000;
+      padding: 14px 28px; border-radius: var(--r-sm);
+      font-family: var(--syne); font-weight: 700; font-size: 0.88rem;
+      letter-spacing: 0.04em; text-decoration: none; border: none;
+      cursor: pointer; transition: all 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: #00f566; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--muted);
+      padding: 14px 28px; border-radius: var(--r-sm);
+      font-family: var(--syne); font-weight: 600; font-size: 0.88rem;
+      letter-spacing: 0.04em; text-decoration: none; border: 1px solid var(--border2);
+      cursor: pointer; transition: all 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--border2); color: var(--text); background: var(--bg2); }
+    .hero-trust {
+      margin-top: 48px; display: flex; align-items: center; gap: 16px;
+      padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .hero-trust-text { font-size: 0.8rem; color: var(--subtle); font-weight: 300; }
+    .trust-pips {
+      display: flex; gap: -4px;
+    }
+    .trust-pip {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--bg2); border: 2px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700;
+      margin-right: -8px; color: var(--text);
+    }
+    .trust-pip:nth-child(1) { background: #e05a3a; }
+    .trust-pip:nth-child(2) { background: #6366f1; }
+    .trust-pip:nth-child(3) { background: #0ea5e9; }
+    .trust-pip:nth-child(4) { background: #a855f7; }
+    .trust-pip:nth-child(5) { background: var(--bg3); color: var(--muted); font-size: 0.6rem; }
+
+    /* ── NUMBERS ── */
+    .numbers {
+      background: var(--bg1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 40px;
+    }
+    .numbers-eyebrow {
+      font-family: var(--syne); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--subtle); text-align: center; margin-bottom: 56px;
+    }
+    .numbers-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; max-width: 1000px; margin: 0 auto;
+    }
+    .num-item {
+      padding: 24px 32px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .num-item:last-child { border-right: none; }
+    .num-val {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      letter-spacing: -0.04em; color: #fff;
+      line-height: 1;
+    }
+    .num-val.green { color: var(--green); }
+    .num-label {
+      margin-top: 8px; font-size: 0.82rem;
+      color: var(--muted); font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { margin-bottom: 60px; }
+    .section-eyebrow {
+      font-family: var(--syne); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 14px; display: block;
+    }
+    .section-title {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      letter-spacing: -0.03em; line-height: 1.05; color: #fff;
+    }
+    .section-sub {
+      margin-top: 14px; font-size: 1rem; font-weight: 300;
+      color: var(--muted); max-width: 540px; line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--bg); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    }
+    .step-card {
+      background: var(--bg1);
+      padding: 36px 28px 32px;
+      border-radius: 0; position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.25s;
+    }
+    .step-card:hover { border-color: var(--border2); }
+    .step-num-bg {
+      position: absolute; top: -12px; right: 8px;
+      font-family: var(--syne); font-weight: 800;
+      font-size: 7rem; line-height: 1;
+      color: rgba(255,255,255,0.03);
+      pointer-events: none; user-select: none;
+      letter-spacing: -0.06em;
+    }
+    .step-icon {
+      width: 44px; height: 44px;
+      background: var(--green-dim); border: 1px solid rgba(0,209,90,0.25);
+      border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .step-icon svg { width: 20px; height: 20px; stroke: var(--green); }
+    .step-label {
+      font-family: var(--syne); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: var(--syne); font-weight: 700;
+      font-size: 1.05rem; letter-spacing: -0.01em;
+      color: #fff; margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6; font-weight: 300;
+    }
+
+    /* ── VALUE PROP TABLE (Swiss) ── */
+    .vp { background: var(--bg1); }
+    .vp-table {
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .vp-header {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--border2);
+      background: var(--bg2);
+    }
+    .vp-hcell {
+      padding: 18px 28px;
+      font-family: var(--syne); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase; color: var(--subtle);
+    }
+    .vp-hcell + .vp-hcell { border-left: 1px solid var(--border); }
+    .vp-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .vp-row:last-child { border-bottom: none; }
+    .vp-row:hover { background: rgba(255,255,255,0.02); }
+    .vp-cell {
+      padding: 20px 28px;
+      font-size: 0.9rem; font-weight: 300; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .vp-cell + .vp-cell { border-left: 1px solid var(--border); }
+    .vp-cell-title {
+      font-weight: 500; color: var(--text); font-size: 0.92rem;
+      font-family: var(--syne); letter-spacing: -0.01em;
+    }
+    .vp-cell svg { flex-shrink: 0; margin-top: 2px; }
+    .check-icon { width: 16px; height: 16px; stroke: var(--green); fill: none; }
+
+    /* ── PRICING MODEL ── */
+    .pricing { background: var(--bg); }
+    .pricing-hero {
+      max-width: 760px;
+    }
+    .price-equation {
+      display: flex; align-items: center; gap: 0;
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r-lg); overflow: hidden;
+      margin: 40px 0;
+    }
+    .price-eq-part {
+      flex: 1; padding: 28px 24px; text-align: center;
+      position: relative;
+    }
+    .price-eq-part + .price-eq-part {
+      border-left: 1px solid var(--border);
+    }
+    .price-eq-part.buyer { background: rgba(0,209,90,0.05); }
+    .price-eq-arrow {
+      padding: 0 4px; display: flex; align-items: center;
+      color: var(--subtle); font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .eq-label {
+      font-family: var(--syne); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--subtle); margin-bottom: 8px;
+    }
+    .eq-val {
+      font-family: var(--syne); font-weight: 800;
+      font-size: 1.9rem; letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .eq-val.green { color: var(--green); }
+    .eq-val.white { color: #fff; }
+    .eq-val.muted { color: var(--muted); }
+    .eq-sub {
+      margin-top: 6px; font-size: 0.75rem; color: var(--subtle); font-weight: 300;
+    }
+    .pricing-note {
+      font-size: 0.88rem; color: var(--muted); font-weight: 300;
+      line-height: 1.7; max-width: 560px;
+    }
+    .pricing-note strong { color: var(--text); font-weight: 500; }
+
+    /* ── CALCULATOR ── */
+    .calc { background: var(--bg1); }
+    .calc-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 40px; max-width: 820px;
+    }
+    .calc-sliders { margin-bottom: 32px; display: grid; gap: 24px; }
+    .slider-row label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 0.85rem; font-weight: 400; color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .slider-row label span {
+      font-family: var(--syne); font-weight: 700; font-size: 0.95rem;
+      color: var(--text);
+    }
+    input[type=range] {
+      -webkit-appearance: none; width: 100%;
+      height: 3px; border-radius: 2px; outline: none;
+      background: var(--bg3); cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--green); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--green-dim);
+      cursor: pointer;
+    }
+    .calc-results {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px; margin-bottom: 28px;
+    }
+    .calc-result {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 20px 18px; text-align: center;
+    }
+    .calc-result.highlight {
+      border-color: rgba(0,209,90,0.30); background: var(--green-dim);
+    }
+    .earn-label {
+      font-size: 0.72rem; font-family: var(--syne); font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--subtle); margin-bottom: 8px;
+    }
+    .earn-val {
+      font-family: var(--syne); font-weight: 800; font-size: 1.7rem;
+      letter-spacing: -0.04em; color: #fff; line-height: 1;
+    }
+    .earn-val.green { color: var(--green); }
+    .calc-formula {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 16px 20px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      font-size: 0.8rem; color: var(--muted); font-weight: 300;
+    }
+    .calc-formula strong { color: var(--text); font-weight: 500; }
+    .formula-sep { color: var(--subtle); }
+
+    /* ── LEADERBOARD ── */
+    .leaderboard { background: var(--bg); }
+    .lb-list { display: grid; gap: 3px; max-width: 620px; }
+    .lb-row {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r-md); transition: border-color 0.2s;
+    }
+    .lb-row:hover { border-color: var(--border2); }
+    .rank-badge {
+      width: 32px; height: 32px; border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--syne); font-weight: 800; font-size: 0.72rem;
+      letter-spacing: 0.02em; flex-shrink: 0;
+    }
+    .rank-1 { background: linear-gradient(135deg, #f5c842, #e09200); color: #3a2000; }
+    .rank-2 { background: linear-gradient(135deg, #d4d4d8, #9090a0); color: #1a1a28; }
+    .rank-3 { background: linear-gradient(135deg, #c88b60, #9a5830); color: #1c0c00; }
+    .rank-n  { background: var(--bg3); color: var(--muted); }
+    .lb-name { flex: 1; font-weight: 400; font-size: 0.92rem; }
+    .lb-city { font-size: 0.78rem; color: var(--subtle); margin-top: 1px; }
+    .lb-earn {
+      font-family: var(--syne); font-weight: 700; font-size: 0.95rem;
+      color: var(--green); letter-spacing: -0.02em;
+    }
+    .lb-bar-wrap { width: 80px; height: 3px; background: var(--bg3); border-radius: 2px; }
+    .lb-bar { height: 100%; border-radius: 2px; background: var(--green); }
+    .lb-cta {
+      margin-top: 24px;
+      font-size: 0.83rem; color: var(--muted); font-weight: 300;
+    }
+    .lb-cta a { color: var(--green); text-decoration: none; font-weight: 500; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--bg1); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .testi-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 32px 28px;
+      transition: border-color 0.2s;
+    }
+    .testi-card:hover { border-color: var(--border2); }
+    .testi-stars {
+      display: flex; gap: 3px; margin-bottom: 18px;
+    }
+    .testi-stars svg { width: 14px; height: 14px; fill: var(--green); stroke: none; }
+    .testi-text {
+      font-size: 0.92rem; color: var(--text); font-weight: 300;
+      line-height: 1.68; margin-bottom: 24px; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-av {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.72rem; flex-shrink: 0;
+    }
+    .testi-av-1 { background: linear-gradient(135deg, #e05a3a, #c43820); }
+    .testi-av-2 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .testi-av-3 { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+    .testi-name { font-weight: 500; font-size: 0.88rem; }
+    .testi-role { font-size: 0.75rem; color: var(--subtle); font-weight: 300; }
+
+    /* ── WAITLIST CTA ── */
+    .waitlist { background: var(--bg); }
+    .waitlist-box {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 56px 48px;
+      position: relative; overflow: hidden; max-width: 820px;
+    }
+    .waitlist-box::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r-lg);
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,209,90,0.08), transparent);
+      pointer-events: none;
+    }
+    .waitlist-box .section-title { max-width: 520px; }
+    .waitlist-box .section-sub { margin-bottom: 36px; }
+    .waitlist-form {
+      display: flex; gap: 10px; max-width: 480px; flex-wrap: wrap;
+    }
+    .waitlist-form input[type=email] {
+      flex: 1; min-width: 200px;
+      background: var(--bg2); border: 1px solid var(--border2);
+      border-radius: var(--r-sm); padding: 13px 18px;
+      color: var(--text); font-family: var(--body); font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .waitlist-form input[type=email]::placeholder { color: var(--subtle); }
+    .waitlist-form input[type=email]:focus { border-color: var(--green); }
+    .waitlist-form button {
+      background: var(--green); color: #000; border: none; cursor: pointer;
+      padding: 13px 24px; border-radius: var(--r-sm);
+      font-family: var(--syne); font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.04em; transition: background 0.2s;
+    }
+    .waitlist-form button:hover { background: #00f566; }
+    .waitlist-success {
+      display: none; align-items: center; gap: 12px;
+      background: var(--green-dim); border: 1px solid rgba(0,209,90,0.25);
+      border-radius: var(--r-md); padding: 16px 20px;
+      font-size: 0.9rem; color: var(--green); font-weight: 400;
+      max-width: 480px;
+    }
+    .waitlist-success svg { width: 20px; height: 20px; stroke: var(--green); fill: none; flex-shrink: 0; }
+    .waitlist-tabs {
+      display: flex; gap: 2px; margin-bottom: 28px;
+    }
+    .wtab {
+      padding: 8px 20px; border-radius: var(--r-sm);
+      font-family: var(--syne); font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .wtab.active { background: var(--green); border-color: var(--green); color: #000; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--bg2); border: 1px solid rgba(0,209,90,0.35);
+      border-radius: var(--r-md); padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.88rem; color: var(--text);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      z-index: 1000; opacity: 0; transform: translateY(16px);
+      transition: all 0.35s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast svg { width: 18px; height: 18px; stroke: var(--green); fill: none; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg1);
+      border-top: 1px solid var(--border);
+      padding: 40px; text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--syne); font-weight: 800; font-size: 1rem;
+      color: var(--text); letter-spacing: -0.01em; margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--green); }
+    footer p {
+      font-size: 0.78rem; color: var(--subtle); font-weight: 300; line-height: 1.6;
+    }
+    footer a { color: var(--subtle); text-decoration: none; }
+    footer a:hover { color: var(--muted); }
+
+    /* ── WHY NOT ADS ── */
+    .why-not-ads { background: var(--bg1); }
+    .wna-grid {
+      display: grid; grid-template-columns: 1fr 48px 1fr; gap: 0;
+      align-items: start; margin-bottom: 48px;
+    }
+    .wna-col {
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .wna-col-good { border-color: rgba(0,209,90,0.25); }
+    .wna-col-header {
+      padding: 18px 24px; display: flex; align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .wna-col-good .wna-col-header { background: rgba(0,209,90,0.05); border-color: rgba(0,209,90,0.15); }
+    .wna-col-label {
+      font-family: var(--syne); font-weight: 700; font-size: 0.88rem;
+      letter-spacing: -0.01em;
+    }
+    .wna-col-tag {
+      font-size: 0.68rem; font-family: var(--syne); font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .wna-tag-bad  { background: rgba(255,68,68,0.12); color: var(--red); }
+    .wna-tag-good { background: var(--green-dim); color: var(--green); }
+    .wna-row {
+      display: flex; gap: 14px; padding: 20px 24px;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .wna-col-good .wna-row { border-color: rgba(0,209,90,0.10); }
+    .wna-row:last-child { border-bottom: none; }
+    .wna-icon {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+    }
+    .wna-icon.bad  { stroke: var(--red); }
+    .wna-icon.good { stroke: var(--green); }
+    .wna-row-title {
+      font-weight: 500; font-size: 0.88rem; color: var(--text);
+      margin-bottom: 4px; font-family: var(--syne); letter-spacing: -0.01em;
+    }
+    .wna-row-desc {
+      font-size: 0.82rem; color: var(--muted); line-height: 1.6; font-weight: 300;
+    }
+    .wna-vs {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--syne); font-weight: 800; font-size: 0.75rem;
+      letter-spacing: 0.12em; color: var(--subtle);
+      padding-top: 60px;
+    }
+    .wna-stat-row {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center; gap: 0;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 28px 0;
+    }
+    .wna-stat {
+      text-align: center; padding: 0 24px;
+    }
+    .wna-stat-val {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.04em;
+      color: var(--muted); line-height: 1;
+    }
+    .wna-stat-val.green { color: var(--green); }
+    .wna-stat-label {
+      margin-top: 6px; font-size: 0.78rem; color: var(--subtle);
+      font-weight: 300; line-height: 1.4;
+    }
+    .wna-stat-divider {
+      width: 1px; height: 48px; background: var(--border);
+    }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px; }
+      .hero-inner { padding-left: 20px; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .num-item:nth-child(2) { border-right: none; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .calc-results { grid-template-columns: 1fr; }
+      .section { padding: 72px 24px; }
+      .waitlist-box { padding: 36px 24px; }
+      .price-equation { flex-direction: column; }
+      .price-eq-part + .price-eq-part { border-left: none; border-top: 1px solid var(--border); }
+      .vp-table { overflow-x: auto; }
+      .vp-header, .vp-row { min-width: 600px; }
+      .wna-grid { grid-template-columns: 1fr; }
+      .wna-vs { padding: 12px 0; }
+      .wna-stat-row { grid-template-columns: 1fr; padding: 20px 0; }
+      .wna-stat-divider { width: 48px; height: 1px; margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.4rem; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .hero-trust { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Promio<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join waitlist</a></li>
+  </ul>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track">
+    <span class="marquee-item">Zero upfront cost<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pay per ticket sold<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Live leaderboard<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Unique affiliate links<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Real-time analytics<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Instant payouts<span class="marquee-dot"></span></span>
+    <span class="marquee-item">No booking fee shock<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Works for any event<span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Zero upfront cost<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pay per ticket sold<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Live leaderboard<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Unique affiliate links<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Real-time analytics<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Instant payouts<span class="marquee-dot"></span></span>
+    <span class="marquee-item">No booking fee shock<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Works for any event<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b4f5e62?w=1600&q=80&fit=crop&crop=center" alt="Live event crowd" />
+  </div>
+  <div class="hero-inner fade-in">
+    <div class="hero-eyebrow">Referral infrastructure for live events</div>
+    <h1>Turn fans into<br /><em>your sales team.</em></h1>
+    <p class="hero-sub">
+      Promio gives every event organiser a network of motivated promoters — each with their own link, their own dashboard, and real skin in the game. You pay only when tickets sell.
+    </p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-pips">
+        <div class="trust-pip">MR</div>
+        <div class="trust-pip">AK</div>
+        <div class="trust-pip">SB</div>
+        <div class="trust-pip">LV</div>
+        <div class="trust-pip">+</div>
+      </div>
+      <p class="hero-trust-text">Already used by early organisers across Berlin, Zurich &amp; Amsterdam</p>
+    </div>
+  </div>
+</section>
+
+<!-- BY THE NUMBERS -->
+<div class="numbers fade-in">
+  <p class="numbers-eyebrow">By the numbers</p>
+  <div class="numbers-grid">
+    <div class="num-item">
+      <div class="num-val green">0%</div>
+      <div class="num-label">Upfront cost.<br />Pay only on sales.</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val">100%</div>
+      <div class="num-label">Performance-based.<br />No results, no fee.</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val green">7d</div>
+      <div class="num-label">Average time to first<br />promoter sale.</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val">€1</div>
+      <div class="num-label">Flat platform fee<br />per ticket sold.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">How it works</span>
+      <h2 class="section-title">Simple for everyone involved.</h2>
+      <p class="section-sub">Four steps. Two sides. One link. Promio handles everything in between.</p>
+    </div>
+    <div class="steps-grid fade-in">
+
+      <div class="step-card">
+        <div class="step-num-bg">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+        <div class="step-label">Step 01</div>
+        <div class="step-title">Organiser lists the event</div>
+        <p class="step-desc">Set your ticket price and the commission percentage you offer to promoters. Promio generates your campaign in seconds.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num-bg">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+          </svg>
+        </div>
+        <div class="step-label">Step 02</div>
+        <div class="step-title">Promoters get their link</div>
+        <p class="step-desc">Anyone can sign up as a promoter and get a unique tracking link. They share it wherever their audience lives — Instagram, WhatsApp, TikTok.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num-bg">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+            <path d="M16 3v4M8 3v4M1 11h22"/>
+          </svg>
+        </div>
+        <div class="step-label">Step 03</div>
+        <div class="step-title">Tickets sell. We track.</div>
+        <p class="step-desc">Every sale is attributed in real-time. The buyer pays one clean price — no hidden fees at checkout. Promio splits internally.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num-bg">04</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <div class="step-label">Step 04</div>
+        <div class="step-title">Everyone gets paid.</div>
+        <p class="step-desc">Organisers receive their net after the event. Promoters get their commission instantly per sale. No invoices, no chasing payments.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOT ADS -->
+<section class="section why-not-ads">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Why not just run ads?</span>
+      <h2 class="section-title">People go to events because<br /><em style="color:var(--green);font-style:normal;">someone they trust said so.</em></h2>
+      <p class="section-sub">Not because they saw a banner on Instagram. Ads reach strangers. Promio reaches friends.</p>
+    </div>
+
+    <div class="wna-grid fade-in">
+
+      <div class="wna-col wna-col-bad">
+        <div class="wna-col-header">
+          <div class="wna-col-label">Paid ads</div>
+          <div class="wna-col-tag wna-tag-bad">Low conversion</div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon bad" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <div>
+            <div class="wna-row-title">Strangers promoting your event</div>
+            <div class="wna-row-desc">The algorithm targets people who look like they might be interested. They don't know anyone going. Trust is near zero.</div>
+          </div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon bad" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <div>
+            <div class="wna-row-title">You pay upfront, no matter what</div>
+            <div class="wna-row-desc">€500 spent on Meta ads that sell 6 tickets. You absorb the loss. The platform doesn't care.</div>
+          </div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon bad" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <div>
+            <div class="wna-row-title">No data you can act on</div>
+            <div class="wna-row-desc">Impressions and click rates tell you nothing about how full your venue will be on Saturday night.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wna-vs">VS</div>
+
+      <div class="wna-col wna-col-good">
+        <div class="wna-col-header">
+          <div class="wna-col-label">Promio referrals</div>
+          <div class="wna-col-tag wna-tag-good">Word of mouth, scaled</div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon good" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="wna-row-title">Real people vouching for your event</div>
+            <div class="wna-row-desc">A promoter tells their group chat "I'm going, come with me." That's the highest-converting sales message that exists.</div>
+          </div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon good" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="wna-row-title">You pay only when tickets sell</div>
+            <div class="wna-row-desc">Zero upfront. The commission only leaves your pocket when money enters it. Pure performance.</div>
+          </div>
+        </div>
+        <div class="wna-row">
+          <svg class="wna-icon good" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="wna-row-title">Live data to plan your event better</div>
+            <div class="wna-row-desc">See ticket velocity by promoter in real time. Know weeks ahead how full your event will be — and optimise staffing, bar stock, and logistics accordingly.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="wna-stat-row fade-in">
+      <div class="wna-stat">
+        <div class="wna-stat-val">~1–3%</div>
+        <div class="wna-stat-label">Typical ad conversion rate</div>
+      </div>
+      <div class="wna-stat-divider"></div>
+      <div class="wna-stat">
+        <div class="wna-stat-val green">~20–40%</div>
+        <div class="wna-stat-label">Peer referral conversion rate</div>
+      </div>
+      <div class="wna-stat-divider"></div>
+      <div class="wna-stat">
+        <div class="wna-stat-val">92%</div>
+        <div class="wna-stat-label">People trust a friend's recommendation over any ad</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VALUE PROP TABLE -->
+<section class="section vp">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">For both sides</span>
+      <h2 class="section-title">Built for organisers and promoters.</h2>
+      <p class="section-sub">One platform. Two roles. Each designed with what that person actually needs in mind.</p>
+    </div>
+    <div class="vp-table fade-in">
+      <div class="vp-header">
+        <div class="vp-hcell">Feature</div>
+        <div class="vp-hcell" style="color: rgba(255,255,255,0.72);">
+          <svg style="display:inline;vertical-align:-3px;margin-right:6px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          For Organisers
+        </div>
+        <div class="vp-hcell" style="color: var(--green);">
+          <svg style="display:inline;vertical-align:-3px;margin-right:6px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          For Promoters
+        </div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-cell"><div class="vp-cell-title">Unique referral links</div></div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Generate links for your entire network at once
+        </div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Personal link tied to your identity and earnings
+        </div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-cell"><div class="vp-cell-title">Real-time analytics</div></div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          See which promoters drive the most sales
+        </div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Track clicks, conversions, and earnings live
+        </div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-cell"><div class="vp-cell-title">Live leaderboard</div></div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Automatically motivates your promoter network
+        </div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Compete with others, climb the board
+        </div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-cell"><div class="vp-cell-title">Pricing model</div></div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          You set the ticket price. Promio splits internally.
+        </div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Commission is built into the ticket. No extra steps.
+        </div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-cell"><div class="vp-cell-title">Payouts</div></div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Net payout after the event, automated
+        </div>
+        <div class="vp-cell">
+          <svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Instant per-ticket commission, direct to wallet
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING MODEL -->
+<section class="section pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Pricing model</span>
+      <h2 class="section-title">One price at the door.<br />No surprises at checkout.</h2>
+    </div>
+    <div class="pricing-hero fade-in">
+      <p class="pricing-note">
+        <strong>We solved the booking fee problem.</strong> On most platforms, fees get stacked on top of the ticket price — so a €20 ticket becomes €24.50 at checkout. That's friction. That kills conversions. Promio works differently: the organiser sets one clean price. Everything is split internally.
+      </p>
+
+      <div class="price-equation">
+        <div class="price-eq-part buyer">
+          <div class="eq-label">Buyer pays</div>
+          <div class="eq-val green">€20</div>
+          <div class="eq-sub">Exactly what's on the poster</div>
+        </div>
+        <div class="price-eq-arrow">→</div>
+        <div class="price-eq-part">
+          <div class="eq-label">Organiser nets</div>
+          <div class="eq-val white">€17</div>
+          <div class="eq-sub">After commission &amp; platform fee</div>
+        </div>
+        <div class="price-eq-part">
+          <div class="eq-label">Promoter earns</div>
+          <div class="eq-val green">€2</div>
+          <div class="eq-sub">10% commission (you set this)</div>
+        </div>
+        <div class="price-eq-part">
+          <div class="eq-label">Platform fee</div>
+          <div class="eq-val muted">€1</div>
+          <div class="eq-sub">Flat fee. That's it.</div>
+        </div>
+      </div>
+
+      <p class="pricing-note">
+        You control what percentage you offer promoters. The only fixed cost is our <strong>€1 flat platform fee per ticket sold</strong>. If no tickets sell, you pay nothing.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section calc" id="calculator">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Earnings calculator</span>
+      <h2 class="section-title">Run the numbers for your event.</h2>
+      <p class="section-sub">Adjust the sliders. See what organisers net and what promoters earn — live.</p>
+    </div>
+    <div class="calc-card fade-in">
+      <div class="calc-sliders">
+        <div class="slider-row">
+          <label>
+            Tickets sold via Promio
+            <span id="c-t-val">50</span>
+          </label>
+          <input type="range" id="c-tickets" min="1" max="500" value="50" oninput="updateCalc()" />
+        </div>
+        <div class="slider-row">
+          <label>
+            Ticket price
+            <span id="c-p-val">€20</span>
+          </label>
+          <input type="range" id="c-price" min="5" max="200" value="20" oninput="updateCalc()" />
+        </div>
+        <div class="slider-row">
+          <label>
+            Promoter commission
+            <span id="c-c-val">10%</span>
+          </label>
+          <input type="range" id="c-comm" min="3" max="30" value="10" oninput="updateCalc()" />
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-result highlight">
+          <div class="earn-label">Organiser nets</div>
+          <div class="earn-val" id="earn-org">€850</div>
+        </div>
+        <div class="calc-result highlight">
+          <div class="earn-label">Promoter earns</div>
+          <div class="earn-val green" id="earn-val">€100</div>
+        </div>
+        <div class="calc-result">
+          <div class="earn-label">Gross revenue</div>
+          <div class="earn-val" id="earn-gross">€1,000</div>
+        </div>
+      </div>
+
+      <div class="calc-formula">
+        <span>Per ticket: buyer pays <strong id="c-promo-val">€20</strong></span>
+        <span class="formula-sep">·</span>
+        <span>Promoter commission <strong id="c-comm-disp">€2.00</strong></span>
+        <span class="formula-sep">·</span>
+        <span>Platform fee <strong>€1.00</strong></span>
+        <span class="formula-sep">·</span>
+        <span>Organiser nets per ticket <strong id="c-org-per">€17.00</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="section leaderboard">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Live leaderboard</span>
+      <h2 class="section-title">Healthy competition sells tickets.</h2>
+      <p class="section-sub">Every promoter can see where they rank. That visibility turns sharing into a game — and games get played hard.</p>
+    </div>
+    <div class="lb-list fade-in">
+
+      <div class="lb-row">
+        <div class="rank-badge rank-1">#1</div>
+        <div>
+          <div class="lb-name">Marie Roux</div>
+          <div class="lb-city">Paris — Club Nyx</div>
+        </div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:100%"></div></div>
+        <div class="lb-earn">€840</div>
+      </div>
+
+      <div class="lb-row">
+        <div class="rank-badge rank-2">#2</div>
+        <div>
+          <div class="lb-name">Jonas Becker</div>
+          <div class="lb-city">Berlin — Tresor Open Air</div>
+        </div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:78%"></div></div>
+        <div class="lb-earn">€655</div>
+      </div>
+
+      <div class="lb-row">
+        <div class="rank-badge rank-3">#3</div>
+        <div>
+          <div class="lb-name">Selin Arslan</div>
+          <div class="lb-city">Zürich — Hive Festival</div>
+        </div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:62%"></div></div>
+        <div class="lb-earn">€520</div>
+      </div>
+
+      <div class="lb-row">
+        <div class="rank-badge rank-n">#4</div>
+        <div>
+          <div class="lb-name">Lucas Vidal</div>
+          <div class="lb-city">Amsterdam — De School</div>
+        </div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:44%"></div></div>
+        <div class="lb-earn">€370</div>
+      </div>
+
+      <div class="lb-row">
+        <div class="rank-badge rank-n">#5</div>
+        <div>
+          <div class="lb-name">Ananya Kapoor</div>
+          <div class="lb-city">London — Fabric</div>
+        </div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:30%"></div></div>
+        <div class="lb-earn">€248</div>
+      </div>
+
+    </div>
+    <p class="lb-cta fade-in">
+      Want to see your name up there? <a href="#waitlist">Join as a promoter →</a>
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Early feedback</span>
+      <h2 class="section-title">What the first users say.</h2>
+    </div>
+    <div class="testi-grid fade-in">
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testi-text">"We sold out a 400-cap show in under 72 hours. Our top promoter brought in 60 tickets alone. Without Promio I wouldn't have even known who to thank."</p>
+        <div class="testi-author">
+          <div class="testi-av testi-av-1">MR</div>
+          <div>
+            <div class="testi-name">Marc Richter</div>
+            <div class="testi-role">Event Organiser, Berlin</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testi-text">"I made €340 last month just by sharing a few events I was going to anyway. The dashboard is clean, the link tracking is instant. It just works."</p>
+        <div class="testi-author">
+          <div class="testi-av testi-av-2">AK</div>
+          <div>
+            <div class="testi-name">Alina Kern</div>
+            <div class="testi-role">Promoter, Zürich</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testi-text">"The no-fee-at-checkout model was the selling point for me. My audience hates booking fees. Now I can tell them the price on the flyer is the actual price."</p>
+        <div class="testi-author">
+          <div class="testi-av testi-av-3">SB</div>
+          <div>
+            <div class="testi-name">Sara Björk</div>
+            <div class="testi-role">Festival Organiser, Amsterdam</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="section waitlist" id="waitlist">
+  <div class="section-inner">
+    <div class="waitlist-box fade-in">
+      <span class="section-eyebrow">Early access</span>
+      <h2 class="section-title">Get early access to Promio.</h2>
+      <p class="section-sub">We're rolling out to a limited number of organisers and promoters across Europe. Drop your email below — we'll reach out with next steps.</p>
+
+      <div class="waitlist-tabs">
+        <button class="wtab active" onclick="setTab('organiser', this)">I'm an organiser</button>
+        <button class="wtab" onclick="setTab('promoter', this)">I'm a promoter</button>
+      </div>
+
+      <form class="waitlist-form" id="wl-form" name="waitlist" method="POST" data-netlify="true" onsubmit="submitWaitlist(event)">
+        <input type="hidden" name="form-name" value="waitlist" />
+        <input type="hidden" name="role" id="wl-role" value="organiser" />
+        <input type="email" id="wl-email" name="email" placeholder="your@email.com" required />
+        <button type="submit">Join waitlist</button>
+      </form>
+      <div class="waitlist-success" id="wl-success">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        You're on the list. We'll be in touch soon.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Promio<span>.</span></div>
+  <p>
+    Referral infrastructure for live events.<br />
+    <a href="mailto:hello@promio.io">hello@promio.io</a> &nbsp;·&nbsp;
+    <a href="#">Privacy</a> &nbsp;·&nbsp;
+    <a href="#">Terms</a>
+  </p>
+  <p style="margin-top:16px">© 2025 Promio. All rights reserved.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+  <span id="toast-msg">You're on the list!</span>
+</div>
+
+<script>
+  // ── Scroll fade-in ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // ── Calculator ──
+  function updateCalc() {
+    const t   = +document.getElementById('c-tickets').value;
+    const p   = +document.getElementById('c-price').value;
+    const pct = +document.getElementById('c-comm').value;
+
+    const commPerTicket = +(p * pct / 100).toFixed(2);
+    const platformFee   = 1;
+    const orgNet        = +(p - commPerTicket - platformFee).toFixed(2);
+    const promoTotal    = +(t * commPerTicket).toFixed(2);
+    const orgTotal      = +(t * orgNet).toFixed(2);
+    const grossTotal    = +(t * p).toFixed(2);
+
+    document.getElementById('c-t-val').textContent    = t;
+    document.getElementById('c-p-val').textContent    = '€' + p;
+    document.getElementById('c-c-val').textContent    = pct + '%';
+    document.getElementById('c-promo-val').textContent = '€' + p;
+    document.getElementById('c-comm-disp').textContent = '€' + commPerTicket.toFixed(2);
+    document.getElementById('c-org-per').textContent  = '€' + orgNet.toFixed(2);
+
+    document.getElementById('earn-org').textContent   = fmtEur(orgTotal);
+    document.getElementById('earn-val').textContent   = fmtEur(promoTotal);
+    document.getElementById('earn-gross').textContent = fmtEur(grossTotal);
+  }
+
+  function fmtEur(n) {
+    if (n >= 1000) return '€' + (n/1000).toFixed(1).replace(/\.0$/,'') + 'k';
+    return '€' + n.toLocaleString('en');
+  }
+
+  updateCalc();
+
+  // ── Waitlist tab ──
+  let activeTab = 'organiser';
+  function setTab(tab, el) {
+    activeTab = tab;
+    document.querySelectorAll('.wtab').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('wl-role').value = tab;
+  }
+
+  // ── Waitlist form ──
+  function submitWaitlist(e) {
+    e.preventDefault();
+    document.getElementById('wl-form').style.display = 'none';
+    document.getElementById('wl-success').style.display = 'flex';
+    showToast("You're on the list! We'll be in touch.");
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
